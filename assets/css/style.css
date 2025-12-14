@@ -1,0 +1,161 @@
+
+/* 1. GLOBALES Y BOX MODEL */
+* {
+    /* BOX MODEL: Reinicio universal para asegurar consistencia */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #212529;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Oswald', sans-serif;
+}
+
+/* PSEUDO-CLASES y Transiciones en Enlaces */
+a {
+    color: #e30a17;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+a:hover {
+    color: #b50812;
+    /* Oscurecer al pasar el mouse */
+    text-decoration: underline;
+}
+
+/* Estilo y Animación para Botones (uso del Box Model y Transformaciones) */
+.btn-danger {
+    background-color: #e30a17 !important;
+    border-color: #e30a17 !important;
+    padding: 12px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(33, 37, 41, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* PSEUDO-CLASE :hover con Transformación (Animación) */
+.btn-danger:hover {
+    background-color: #ff4d4d !important;
+    border-color: #ff4d4d !important;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 15px rgba(227, 10, 23, 0.4);
+}
+
+/* 2. COMPONENTES (Flexbox y Overrides) */
+
+/* HEADER y Navbar */
+header .navbar .navbar-brand {
+    font-family: 'Oswald', sans-serif;
+}
+
+header .navbar .nav-link {
+    transition: background-color 0.3s ease;
+}
+
+/* Uso de PSEUDO-CLASE y Flexbox para el link activo */
+header .navbar .nav-link:hover,
+header .navbar .nav-link.active {
+    background-color: #ff4d4d;
+    border-radius: 5px;
+}
+
+/* FOOTER (Uso de Flexbox nativo para Responsive) */
+footer {
+    background-color: #212529 !important;
+    padding: 20px 0;
+}
+
+footer .container {
+    /* FLEXBOX: Distribución de contenido en el footer */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    footer .container {
+        flex-direction: row;
+        /* Horizontal en tablet y desktop */
+        justify-content: space-between;
+    }
+}
+
+footer .social-links a {
+    /* Animación en iconos sociales */
+    transition: transform 0.3s ease;
+}
+
+footer .social-links a:hover {
+    color: #e30a17;
+    transform: scale(1.3);
+}
+
+/* CARDS (Para Noticias, Hitos, Plantel) */
+.card {
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(33, 37, 41, 0.05);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* PSEUDO-CLASE :hover con Transformación */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(227, 10, 23, 0.3);
+}
+
+/* 3. LAYOUT (Implementación de CSS Grid) */
+
+/* Uso de CSS GRID en la página de Plantel */
+.player-grid {
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+
+    /* Mobile (por defecto 2 columnas) */
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+    .player-grid {
+        /* Tablet: 3 columnas */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .player-grid {
+        /* Desktop: 4 columnas */
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 4. ANIMACIÓN KEYFRAMES (Requisito de animación avanzada) */
+
+@keyframes entradaTitulo {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplicar la animación a los títulos H1 */
+h1 {
+    animation: entradaTitulo 1s ease-out;
+}

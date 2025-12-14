@@ -1,0 +1,24 @@
+/* Uso de CSS GRID en la página de Plantel */
+.player-grid {
+    padding: 20px;
+    
+    display: grid;
+    gap: 20px;
+
+    /* Responsive con Grid y Mixins */
+    
+    /* Mobile (por defecto 2 columnas) */
+    grid-template-columns: repeat(2, 1fr); 
+    
+    /* ANIDAMIENTO y uso de MIXIN */
+    @include tablet {
+        /* Tablet: 3 columnas */
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* ANIDAMIENTO y uso de MIXIN */
+    @include desktop-lg {
+        /* Desktop: 4 columnas */
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

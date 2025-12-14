@@ -1,0 +1,13 @@
+// Mixin para Media Query de Tablet
+@mixin tablet {
+    @media (min-width: map-get($breakpoints, 'md')) {
+        @content;
+    }
+}
+
+// Mixin para Media Query de Desktop Grande
+@mixin desktop-lg {
+    @media (min-width: map-get($breakpoints, 'lg')) {
+        @content;
+    }
+}

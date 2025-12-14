@@ -1,0 +1,33 @@
+* {
+    /* BOX MODEL: Reinicio universal */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: $fuente-principal;
+    line-height: 1.6;
+    background-color: $color-blanco;
+    color: $color-negro;
+}
+
+h1, h2, h3 {
+    font-family: $fuente-secundaria;
+}
+
+/* Animación de entrada para el H1 */
+@keyframes entradaTitulo {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    animation: entradaTitulo 1s ease-out;
+}

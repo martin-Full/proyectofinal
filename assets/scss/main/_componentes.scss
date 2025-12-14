@@ -1,0 +1,95 @@
+/* COMPONENTES Y PSEUDO-CLASES */
+
+/* Links y botones */
+a {
+    color: $color-rojo-aj;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+
+    &:hover {
+        color: darken($color-rojo-aj, 15%);
+        text-decoration: underline;
+    }
+}
+
+.btn-danger {
+    background-color: $color-rojo-aj !important;
+    border-color: $color-rojo-aj !important;
+    padding: 12px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba($color-negro, 0.1);
+    transition: all 0.3s ease;
+
+    /* ANIDAMIENTO y PSEUDO-CLASE :hover con Transformación */
+    &:hover {
+        background-color: $color-hover !important;
+        border-color: $color-hover !important;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 15px rgba($color-rojo-aj, 0.4);
+    }
+}
+
+/* HEADER y Navbar */
+header {
+    .navbar {
+        .navbar-brand {
+            font-family: $fuente-secundaria;
+        }
+        
+        .nav-link {
+            transition: background-color 0.3s ease;
+
+            /* PSEUDO-CLASE y ANIDAMIENTO */
+            &:hover, &.active {
+                background-color: $color-hover;
+                border-radius: 5px;
+            }
+        }
+    }
+}
+
+/* FOOTER (Uso de Flexbox y Mixin) */
+footer {
+    background-color: $color-negro !important;
+    padding: 20px 0;
+
+    .container {
+        /* FLEXBOX: Estilos base para mobile (columna) */
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        
+        /* Uso del MIXIN para cambiar el Flexbox en tablet/desktop */
+        @include tablet {
+            flex-direction: row; 
+            justify-content: space-between;
+        }
+    }
+    
+    .social-links {
+        a {
+            /* ANIDAMIENTO y Animación */
+            transition: transform 0.3s ease;
+            
+            &:hover {
+                color: $color-rojo-aj;
+                transform: scale(1.3);
+            }
+        }
+    }
+}
+
+/* CARDS (Para Noticias, Hitos, Plantel) */
+.card {
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba($color-negro, 0.05);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    
+    /* PSEUDO-CLASE :hover con Transformación */
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba($color-rojo-aj, 0.3); 
+    }
+}
